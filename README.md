@@ -181,45 +181,34 @@ The script looks for a sibling `college-data` or `college-data-git` checkout, or
 
 ### Requirements
 
-- Xcode 15+
+- Xcode 26.3 or later (the checked-in project was last upgraded with Xcode 26.3)
 - iOS 17.0+ deployment target (matches all app and test targets in the checked-in Xcode project)
-- Apple Developer account (paid — required for iCloud + CloudKit on device)
+- Apple Developer account for signed device testing and any future CloudKit configuration
 
 ---
 
-### 1. Create the Xcode Project
+### 1. Open the checked-in project
 
-1. Xcode → **File → New → Project → iOS → App**
-2. Configure:
-   - **Product Name**: `CollegeTracker`
-   - **Bundle Identifier**: `edu.asu.jwang875.CollegeTracker`
-   - **Interface**: SwiftUI
-   - **Language**: Swift
-   - **Storage**: None *(SwiftData is configured manually)*
-3. Replace the generated `ContentView.swift` and `App.swift` with files from this project
+1. Clone or download this repository.
+2. Open `CollegeTracker.xcodeproj` in Xcode.
+3. Select the `CollegeTracker` scheme and choose an iOS 17+ Simulator or connected device.
+4. For a device build, select your Development Team under **Signing & Capabilities**.
+
+The project and synchronized source groups are already included. Do not create a new Xcode project or add the source files manually.
 
 ---
 
-### 2. Add All Source Files
+### 2. CloudKit availability
 
-Drag each file into the correct group in Xcode's project navigator. Ensure **Copy items if needed** and **CollegeTracker** target membership are both checked for every file.
+CloudKit sync is **not available in the current project configuration**. Until the iCloud capability, entitlements, and container are configured and verified on a signed device, treat the app as local SwiftData storage.
 
----
-
-### 3. Configure iCloud + CloudKit
-
-SwiftData's `.automatic` CloudKit configuration handles sync automatically — no custom sync code needed.
-
-1. Select the `CollegeTracker` target → **Signing & Capabilities**
-2. Add **iCloud** capability
-3. Under **CloudKit**, click **+** and add container: `iCloud.edu.asu.jwang875.CollegeTracker`
-4. Add **Push Notifications** capability (required for CloudKit push-based sync)
+When enabling CloudKit, configure the iCloud capability and the container `iCloud.edu.asu.jwang875.CollegeTracker` in Xcode. The bundle identifier is `edu.asu.jwang875.CollegeTracker`; confirm both identifiers and team access before creating the App Store Connect record. Do not describe sync as available until a signed-device test confirms it.
 
 ---
 
-### 4. Configure Notifications
+### 3. Local notifications
 
-No extra capability needed beyond Push Notifications (added above). The `NotificationService` requests permission on first launch automatically.
+Deadline reminders use the local UserNotifications framework. The app requests notification permission and schedules reminders on-device; Push Notifications capability is not required for these local reminders. Test both denied permission and later enabling permission in iOS Settings.
 
 ---
 
