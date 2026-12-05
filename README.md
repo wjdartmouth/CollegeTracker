@@ -89,7 +89,7 @@ CollegeTracker/
 
 | Pattern | Where Used | Why |
 |---|---|---|
-| `SwiftData` | All 5 models | Local persistence; intended iOS 26.2 minimum |
+| `SwiftData` | All 5 models | Local persistence; intended iOS 17.0 minimum |
 | `@Query` | All list views | Live model fetching that auto-refreshes UI on changes |
 | `@Bindable` | Detail views | Direct two-way binding to SwiftData model objects |
 | `CloudKit (.automatic)` | `ModelContainer` | Sync is conditional on Xcode iCloud capability, entitlements, and device verification |
@@ -182,7 +182,7 @@ The script looks for a sibling `college-data` or `college-data-git` checkout, or
 ### Requirements
 
 - Xcode 15+
-- iOS 26.2+ deployment target (matches all app and test targets in the checked-in Xcode project)
+- iOS 17.0+ deployment target (matches all app and test targets in the checked-in Xcode project)
 - Apple Developer account (paid — required for iCloud + CloudKit on device)
 
 ---
@@ -225,7 +225,7 @@ No extra capability needed beyond Push Notifications (added above). The `Notific
 
 ### 5. Set Deployment Target
 
-The checked-in app, unit-test, and UI-test targets use **iOS 26.2**. Keep this minimum consistent across targets and this README; change it only after checking API availability and building against the chosen deployment target.
+The checked-in app, unit-test, and UI-test targets use **iOS 17.0**. Keep this minimum consistent across targets and this README; change it only after checking API availability and building against the chosen deployment target.
 
 Required for SwiftData, `@Bindable`, `@Query`, and the Charts framework.
 
