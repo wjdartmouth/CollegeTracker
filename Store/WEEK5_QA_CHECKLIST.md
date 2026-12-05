@@ -1,6 +1,6 @@
 # Week 5 end-to-end QA checklist
 
-Student MVP flows to tick on a device or Simulator after a signed build from current `main` (`10025473`). Signing, CloudKit capability, privacy report, and TestFlight steps are in [`WEEK5_MAC_CHECKLIST.md`](WEEK5_MAC_CHECKLIST.md).
+Student MVP flows to tick on a device or Simulator after a signed build from current `main`. Signing, CloudKit capability, privacy report, and TestFlight steps are in [`WEEK5_MAC_CHECKLIST.md`](WEEK5_MAC_CHECKLIST.md).
 
 This environment has no Xcode. **None of the boxes below have been checked here.** Check a box only after you see the behavior on a Mac.
 
@@ -68,7 +68,14 @@ The catalog under test is the 12 November 2026 bundle: 839 schools (21 Hong Kong
 - [ ] Home-screen name is College Tracker / 進学トラッカー / 升學追蹤 in those languages. Do not add a Simplified Chinese scheme for this pass.
 - [ ] Home-screen icon renders in light, dark, and tinted modes from the 1024×1024 asset catalog images.
 
-## 8. Automated tests
+## 8. Accessibility, date, and time-zone checks
+
+- [ ] Set Dynamic Type to the largest accessibility text sizes. Confirm dashboard cards, college details, pathway cards, deadline forms, document editor, charts, and Settings remain readable and usable without clipped controls or inaccessible actions.
+- [ ] Navigate the primary student flows with VoiceOver. Confirm buttons, search fields, status chips, charts, deadline cards, and notification actions have useful spoken labels, values, and traits; decorative elements are skipped.
+- [ ] Change the device time zone while deadlines and reminders are present. Confirm displayed dates remain correct, reminders reschedule at 9:00 in the new local time, and deadlines do not shift to an unintended calendar day.
+- [ ] Deny notification permission on first request. Confirm the app explains the state and its Settings route opens iOS Settings. Then enable permission in iOS Settings, return to the app, and confirm the state updates and pending reminders are scheduled without reinstalling.
+
+## 9. Automated tests
 
 - [ ] `CollegeTrackerTests` pass: catalog, pathways, reminder plan, CRM metrics, string-catalog completeness (en / ja / zh-Hant), the essay-AI gate, notification payload round-trip, and the privacy manifest having no collected types.
 
