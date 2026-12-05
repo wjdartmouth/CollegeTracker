@@ -30,7 +30,7 @@ An iOS college application app for students in Hong Kong and Japan. Track school
 
 ## 🏗️ Architecture
 
-Pattern: **MVVM** with SwiftData persistence and CloudKit automatic sync.
+Pattern: **MVVM** with SwiftData persistence. CloudKit sync is not available until the iCloud capability and entitlements are configured in Xcode and verified on a signed device.
 
 ```
 CollegeTracker/
@@ -89,10 +89,10 @@ CollegeTracker/
 
 | Pattern | Where Used | Why |
 |---|---|---|
-| `SwiftData` | All 5 models | iOS 17 native persistence with CloudKit auto-sync |
+| `SwiftData` | All 5 models | Local persistence; intended iOS 26.2 minimum |
 | `@Query` | All list views | Live model fetching that auto-refreshes UI on changes |
 | `@Bindable` | Detail views | Direct two-way binding to SwiftData model objects |
-| `CloudKit (.automatic)` | `ModelContainer` | Zero-code iCloud sync — SwiftData handles it |
+| `CloudKit (.automatic)` | `ModelContainer` | Sync is conditional on Xcode iCloud capability, entitlements, and device verification |
 | `Anthropic API` | `AIFeedbackService` | Present, disabled in v1 (`networkEnabled == false`) |
 | `UNUserNotificationCenter` | `NotificationService` | Multi-interval deadline reminders |
 | `Charts` framework | `ProgressDashboardView` | Donut + bar charts from native iOS 16 Charts |
@@ -182,7 +182,7 @@ The script looks for a sibling `college-data` or `college-data-git` checkout, or
 ### Requirements
 
 - Xcode 15+
-- iOS 17.0+ deployment target
+- iOS 26.2+ deployment target (matches all app and test targets in the checked-in Xcode project)
 - Apple Developer account (paid — required for iCloud + CloudKit on device)
 
 ---
@@ -225,7 +225,7 @@ No extra capability needed beyond Push Notifications (added above). The `Notific
 
 ### 5. Set Deployment Target
 
-Go to **Build Settings → Deployment → iOS Deployment Target** and set it to **iOS 17.0**.
+The checked-in app, unit-test, and UI-test targets use **iOS 26.2**. Keep this minimum consistent across targets and this README; change it only after checking API availability and building against the chosen deployment target.
 
 Required for SwiftData, `@Bindable`, `@Query`, and the Charts framework.
 
@@ -233,7 +233,7 @@ Required for SwiftData, `@Bindable`, `@Query`, and the Charts framework.
 
 ## ⚙️ Configuration Checklist
 
-- [ ] CloudKit container ID — confirm `iCloud.edu.asu.jwang875.CollegeTracker` (or migrate to `iCloud.com.jianwang.CollegeTracker` before creating the App Store record)
+- [ ] CloudKit sync is unavailable until iCloud capability and entitlements are configured, the container is selected, and sync is verified on a signed device. Until then, describe storage as local.
 - [ ] Bundle ID — confirm `edu.asu.jwang875.CollegeTracker` (or migrate to `com.jianwang.CollegeTracker` before creating the App Store record)
 - [ ] Development Team — set in both Signing & Capabilities
 - [ ] Essay AI — leave `AIFeedbackService.networkEnabled` false for v1. Do not add an API key.
