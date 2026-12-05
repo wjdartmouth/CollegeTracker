@@ -3,8 +3,7 @@
 **Thesis:** CollegeTracker is the mobile client for the [college-data](https://github.com/wjdartmouth/college-data) catalog (Hong Kong + Japan first). US Common App polish, counselor CloudKit sharing, and essay AI are deferred unless asked.
 
 **Deadline:** Sunday 21 December 2026
-**Today (this update):** Tuesday 24 November 2026 — 27 days left. Weeks 1–4 are on `main` ([PR #5](https://github.com/wjdartmouth/CollegeTracker/pull/5), merge commit `10025473`). The 16 November Week 5 QA docs (`58d0e79`) are included here. This update is pre-TestFlight hardening. **GitHub Actions were explicitly skipped:** no workflow files were added or edited, and CI was not set up or waited on.
-**Plan:** 6-week ship. Weeks 1–4 are on `main`.
+**Status refreshed:** 5 December 2026. The latest commit on `main` is merge commit `4ca36963` (PR #6, pre-TestFlight hardening). Weeks 1–4, Week 5 QA documentation, and the 24 November hardening work are all on `main`. GitHub Actions remain intentionally unset; no workflow files are present. The 21 December 2026 target is a planned date, not evidence of a completed release.
 
 This document is a code/repo status report. **This environment has no Mac Xcode.** Do not treat anything here as an Xcode build, Simulator, TestFlight, or App Store Connect success.
 
@@ -116,7 +115,7 @@ Week 5 theme is an end-to-end QA checklist, Mac / TestFlight steps for Jian, and
 
 ## Pre-TestFlight hardening (24 Nov 2026)
 
-Branched from `ship/week5-qa-docs` (`58d0e79`). That commit was a clean fast-forward of `main` (`10025473`): Week 5 checklists and this status file only. Those docs are in this branch so the pull request into `main` brings them along.
+This work was merged to `main` in PR #6 on 24 November 2026 (merge commit `4ca36963`).
 
 GitHub Actions were explicitly skipped. Nothing under `.github/workflows` was added, edited, or enabled. CI was not set up and was not waited on.
 
@@ -149,7 +148,7 @@ GitHub Actions were explicitly skipped. Nothing under `.github/workflows` was ad
 | CloudKit container | `iCloud.edu.asu.jwang875.CollegeTracker` | Unchanged. **No `.entitlements` file and no iCloud capability in the pbxproj yet.** |
 | Suggested alternative | `com.jianwang.CollegeTracker` / `iCloud.com.jianwang.CollegeTracker` | Only switch if Jian wants a personal team ID before creating the App Store Connect record. Changing later is painful. |
 | Development Team | not set in the pbxproj | Must be selected on a Mac. |
-| iOS deployment target | 26.2 | As set in the pbxproj (Xcode 26). Confirm this is intended. README previously said 17.0; 17+ is the API floor, 26.2 is the current project setting. |
+| iOS deployment target | 17.0 | Set consistently for app, unit-test, and UI-test targets in the Xcode project and README. Confirm the iOS 17 build on Xcode before release. |
 | App icon | 1024×1024 light, dark, tinted | `AppIcon.appiconset`. Not viewed on a device. |
 | Localization | `en`, `ja`, `zh-Hant` | `Localizable.xcstrings` and `InfoPlist.xcstrings`. No zh-Hans. |
 | Privacy manifest | No collected data types | Essay AI POST is not reachable. `PrivacyInfo.xcprivacy` and `Store/APP_PRIVACY.md`. Xcode privacy report not run. |
@@ -158,7 +157,7 @@ GitHub Actions were explicitly skipped. Nothing under `.github/workflows` was ad
 
 ## Remaining MVP gaps
 
-- Weeks 1–4 are on `main` (`10025473`). This branch adds the Week 5 checklists and the 24 Nov hardening. It is not merged. Mac / TestFlight work has not started.
+- Weeks 1–4 are on `main` (`10025473`). The Week 5 checklists and 24 Nov hardening were merged to `main` in PR #6 (merge commit `4ca36963`). Mac / TestFlight work has not started.
 - GitHub Actions remain unset on purpose. Do not treat a missing workflow as an oversight for this pass.
 - No in-app catalog refresh / remote update path (data is compile-time bundled). college-data gained Mainland China tuition/name polish on 12–13 November after the last catalog refresh; that data is out of the HK+Japan MVP bundle and was not pulled in.
 - SwiftData schema added optional College fields in Week 1; existing installs will migrate, but this was not run on a device.
@@ -166,7 +165,7 @@ GitHub Actions were explicitly skipped. Nothing under `.github/workflows` was ad
 - Essay AI source remains in the tree and is unreachable in the shipping UI. The network call does not run. The privacy manifest no longer declares Other User Content. Do not flip `AIFeedbackService.networkEnabled` or reattach the screen without putting that collected-data type back.
 - Settings (reminders, privacy policy, version) is in the student tabs. It has not been smoke-tested in Xcode.
 - Localization and the app icon are in the repo. They have not been smoke-tested in Xcode.
-- No entitlements / Push Notifications / iCloud capability wired in Xcode. Development Team is unset.
+- CloudKit sync is unavailable until iCloud capability, entitlements, and container are configured and verified on a signed device. Development Team is unset. Push Notifications should be enabled only if required by the verified CloudKit configuration.
 - Tests were written but **not executed** (no Xcode on this box), including the string-catalog tests and the new essay-AI / notification-payload / privacy-manifest tests.
 - Pathway timelines are descriptive text, not auto-created `Deadline` rows (calendars change every year).
 - Store listing, privacy policy, and App Privacy answers are drafts under `Store/`. They have not been pasted into App Store Connect. The privacy policy has no hosted URL yet. The in-app policy is the student-readable copy and matches the “data not collected” draft.
