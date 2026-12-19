@@ -58,7 +58,7 @@ struct CatalogFactsCard: View {
             if !college.type.isEmpty || !college.foundedYear.isEmpty {
                 HStack(spacing: 16) {
                     if !college.type.isEmpty {
-                        fact(L10n.tr("Type"), L10n.tr(college.type))
+                        fact(L10n.tr("School type"), L10n.tr(college.type))
                     }
                     if !college.foundedYear.isEmpty {
                         fact(L10n.tr("Founded"), college.foundedYear)

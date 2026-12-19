@@ -5,6 +5,7 @@ import SwiftData
 struct EssayEditorView: View {
     @Bindable var document: Document
     @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         VStack(spacing: 0) {
@@ -32,6 +33,18 @@ struct EssayEditorView: View {
         }
         .navigationTitle(document.title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(role: .destructive) {
+                    context.delete(document)
+                    try? context.save()
+                    dismiss()
+                } label: {
+                    Image(systemName: "trash")
+                }
+                .accessibilityLabel(L10n.tr("Delete document"))
+            }
+        }
     }
 
     private func scheduleSave() {
@@ -94,10 +107,8 @@ struct WordCountBar: View {
                 Spacer()
                 Group {
                     if let limit = document.wordLimit {
-                        Text("\(document.wordCount)")
-                            .foregroundStyle(document.wordCountStatus.color) +
-                        Text(L10n.format(" / %lld words", limit))
-                            .foregroundStyle(.secondary)
+                        Text(L10n.format("%lld / %lld words", document.wordCount, limit))
+                            .foregroundStyle(document.wordCountStatus.color)
                     } else {
                         Text(L10n.format("%lld words", document.wordCount))
                             .foregroundStyle(.secondary)

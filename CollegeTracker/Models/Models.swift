@@ -155,7 +155,7 @@ class College {
     }
 
     var nearestDeadline: Deadline? {
-        deadlines.filter { $0.date > .now && !$0.isComplete }
+        deadlines.filter { !$0.isComplete && StudentCRMMetrics.isUpcoming($0.date) }
             .sorted { $0.date < $1.date }
             .first
     }
@@ -259,13 +259,13 @@ class Deadline {
     }
 
     var daysRemaining: Int {
-        max(0, Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: .now),
-                                                to: Calendar.current.startOfDay(for: date)).day ?? 0)
+        StudentCRMMetrics.daysRemaining(until: date)
     }
 
     var urgencyColor: Color {
         if isComplete { return .green }
         switch daysRemaining {
+        case Int.min..<0: return Color(hex: "#FF3B30")
         case 0:    return Color(hex: "#FF3B30")
         case 1..<7:  return Color(hex: "#FF3B30")
         case 7..<30: return Color(hex: "#FF9F0A")
@@ -276,6 +276,7 @@ class Deadline {
     var urgencyLabel: String {
         if isComplete { return L10n.tr("Done") }
         switch daysRemaining {
+        case Int.min..<0: return L10n.tr("Overdue")
         case 0: return L10n.tr("Today!")
         case 1: return L10n.tr("Tomorrow")
         default: return L10n.format("%lldd left", daysRemaining)

@@ -118,6 +118,9 @@ struct CatalogCollege: Codable, Identifiable, Hashable, Sendable {
             formatter.locale = Locale(identifier: "en_US_POSIX")
             formatter.numberStyle = .decimal
             formatter.maximumFractionDigits = 0
+            formatter.usesGroupingSeparator = true
+            formatter.groupingSeparator = ","
+            formatter.groupingSize = 3
             let formatted = formatter.string(from: NSNumber(value: value)) ?? digits
             return "≈ US$\(formatted)"
         }

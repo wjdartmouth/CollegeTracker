@@ -379,7 +379,7 @@ struct AddCollegeView: View {
             Section(L10n.tr("First Deadline")) {
                 Toggle(L10n.tr("Add a deadline"), isOn: $addDeadline)
                 if addDeadline {
-                    Picker(L10n.tr("Type"), selection: $deadlineType) {
+                    Picker(L10n.tr("Kind"), selection: $deadlineType) {
                         ForEach(deadlineTypeChoices) { t in
                             Text(t.localizedTitle).tag(t)
                         }

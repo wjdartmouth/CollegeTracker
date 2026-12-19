@@ -356,10 +356,13 @@ struct DeadlineReminderPlanTests {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!
         let now = calendar.date(from: DateComponents(year: 2026, month: 11, day: 13, hour: 10, minute: 0))!
+        let beforeThirtyDayReminder = calendar.date(from: DateComponents(year: 2026, month: 11, day: 13, hour: 8, minute: 0))!
 
         let future = calendar.date(from: DateComponents(year: 2026, month: 12, day: 13, hour: 23, minute: 59))!
-        #expect(DeadlineReminderPlan.shouldSchedule(isComplete: false, deadlineDate: future, now: now, calendar: calendar))
-        #expect(DeadlineReminderPlan.upcomingLeadDays(deadlineDate: future, now: now, calendar: calendar) == [30, 7, 1, 0])
+        #expect(DeadlineReminderPlan.shouldSchedule(isComplete: false, deadlineDate: future, now: beforeThirtyDayReminder, calendar: calendar))
+        #expect(DeadlineReminderPlan.upcomingLeadDays(deadlineDate: future, now: beforeThirtyDayReminder, calendar: calendar) == [30, 7, 1, 0])
+        // 10:00 is after the 9:00 fire time on the 30-day reminder day.
+        #expect(DeadlineReminderPlan.upcomingLeadDays(deadlineDate: future, now: now, calendar: calendar) == [7, 1, 0])
 
         #expect(DeadlineReminderPlan.shouldSchedule(isComplete: true, deadlineDate: future, now: now, calendar: calendar) == false)
 
@@ -406,6 +409,22 @@ struct StudentCRMMetricsTests {
         #expect(buckets.map(\.label) == ["Dec 2026", "Jan 2027", "Apr 2027"])
         #expect(StudentCRMMetrics.isOverdue(past, now: now, calendar: calendar))
         #expect(StudentCRMMetrics.isUpcoming(dec, now: now, calendar: calendar))
+    }
+
+    @Test func todayStaysUpcomingAndOverdueDaysAreNegative() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let morning = calendar.date(from: DateComponents(year: 2026, month: 12, day: 20, hour: 9, minute: 0))!
+        let today = calendar.date(from: DateComponents(year: 2026, month: 12, day: 20, hour: 0, minute: 0))!
+        let yesterday = calendar.date(from: DateComponents(year: 2026, month: 12, day: 19, hour: 0, minute: 0))!
+        let tomorrow = calendar.date(from: DateComponents(year: 2026, month: 12, day: 21, hour: 0, minute: 0))!
+
+        #expect(StudentCRMMetrics.isUpcoming(today, now: morning, calendar: calendar))
+        #expect(StudentCRMMetrics.isOverdue(today, now: morning, calendar: calendar) == false)
+        #expect(StudentCRMMetrics.daysRemaining(until: today, now: morning, calendar: calendar) == 0)
+        #expect(StudentCRMMetrics.isOverdue(yesterday, now: morning, calendar: calendar))
+        #expect(StudentCRMMetrics.daysRemaining(until: yesterday, now: morning, calendar: calendar) == -1)
+        #expect(StudentCRMMetrics.daysRemaining(until: tomorrow, now: morning, calendar: calendar) == 1)
     }
 
     @Test func documentStatsCountHKAndJapanTypes() {
@@ -548,6 +567,15 @@ struct LocalizationCatalogTests {
         for type in schoolTypes {
             #expect(keys.contains(type))
         }
+        #expect(keys.contains("Kind"))
+        #expect(keys.contains("School type"))
+        #expect(keys.contains("Add a deadline"))
+        #expect(keys.contains("Add a document"))
+        #expect(keys.contains("Delete document"))
+        #expect(keys.contains("Type") == false)
+        #expect(keys.contains("Add deadline") == false)
+        #expect(keys.contains("Add document") == false)
+        #expect(keys.contains(" / %lld words") == false)
     }
 
     @Test func privacyManifestCollectsNothing() throws {

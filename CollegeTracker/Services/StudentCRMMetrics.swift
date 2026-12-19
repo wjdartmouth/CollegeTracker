@@ -30,6 +30,15 @@ enum StudentCRMMetrics {
         date < startOfDay(now, calendar: calendar)
     }
 
+    /// Whole calendar days from today until `date`. Negative when the deadline is overdue.
+    static func daysRemaining(until date: Date, now: Date = .now, calendar: Calendar = .current) -> Int {
+        calendar.dateComponents(
+            [.day],
+            from: startOfDay(now, calendar: calendar),
+            to: startOfDay(date, calendar: calendar)
+        ).day ?? 0
+    }
+
     /// Chronological month buckets (not alphabetical "MMM" sort).
     static func deadlinesByMonth(
         items: [(date: Date, isComplete: Bool)],
@@ -48,6 +57,7 @@ enum StudentCRMMetrics {
         let formatter = DateFormatter()
         formatter.locale = locale
         formatter.calendar = calendar
+        formatter.timeZone = calendar.timeZone
         formatter.dateFormat = years.count > 1 ? "MMM yyyy" : "MMM"
         return counts.keys.sorted().map { start in
             MonthBucket(
