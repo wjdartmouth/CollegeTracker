@@ -84,7 +84,7 @@ struct StudentRowView: View {
 
     private var nearestDeadline: (deadline: Deadline, college: College)? {
         colleges.flatMap { c in
-            c.deadlines.filter { !$0.isComplete && $0.date >= .now }.map { (deadline: $0, college: c) }
+            c.deadlines.filter { !$0.isComplete && StudentCRMMetrics.isUpcoming($0.date) }.map { (deadline: $0, college: c) }
         }
         .min { $0.deadline.date < $1.deadline.date }
     }
@@ -189,7 +189,7 @@ struct StudentDetailView: View {
     private var upcomingDeadlines: [(deadline: Deadline, college: College)] {
         colleges.flatMap { c in
             c.deadlines
-                .filter { !$0.isComplete && $0.date >= Calendar.current.startOfDay(for: .now) }
+                .filter { !$0.isComplete && StudentCRMMetrics.isUpcoming($0.date) }
                 .map { (deadline: $0, college: c) }
         }
         .sorted { $0.deadline.date < $1.deadline.date }
@@ -423,7 +423,7 @@ struct CounselorOverviewView: View {
         managedStudents.flatMap { student in
             student.colleges.flatMap { college in
                 college.deadlines
-                    .filter { !$0.isComplete && $0.date >= Calendar.current.startOfDay(for: .now) }
+                    .filter { !$0.isComplete && StudentCRMMetrics.isUpcoming($0.date) }
                     .map { (deadline: $0, college: college, student: student) }
             }
         }
@@ -433,7 +433,7 @@ struct CounselorOverviewView: View {
     }
 
     private var overdueCount: Int {
-        allColleges.flatMap(\.deadlines).filter { !$0.isComplete && $0.date < .now }.count
+        allColleges.flatMap(\.deadlines).filter { !$0.isComplete && StudentCRMMetrics.isOverdue($0.date) }.count
     }
 
     var body: some View {

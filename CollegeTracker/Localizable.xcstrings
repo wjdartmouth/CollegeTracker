@@ -1519,13 +1519,13 @@
         }
       }
     },
-    "Type": {
+    "Kind": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type"
+            "value": "Kind"
           }
         },
         "ja": {
@@ -4578,29 +4578,6 @@
         }
       }
     },
-    " / %lld words": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": " / %lld words"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": " / %lld語"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": " / %lld 字"
-          }
-        }
-      }
-    },
     "%lld / %lld words": {
       "extractionState": "manual",
       "localizations": {
@@ -5866,36 +5843,13 @@
         }
       }
     },
-    "Add deadline": {
+    "Add a document": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add deadline"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "締切を追加"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "加入截止日期"
-          }
-        }
-      }
-    },
-    "Add document": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add document"
+            "value": "Add a document"
           }
         },
         "ja": {
@@ -6851,6 +6805,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "請在「設定」分頁開啟截止日期提醒。若 iOS 已拒絕許可，請到 iOS 設定開啟。這些是一般通知，不是重大警示（Critical Alerts）。"
+          }
+        }
+      }
+    },
+    "School type": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "School type"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "学校種別"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "學校類型"
+          }
+        }
+      }
+    },
+    "Delete document": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete document"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書類を削除"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刪除文件"
           }
         }
       }

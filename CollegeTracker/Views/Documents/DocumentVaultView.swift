@@ -1,8 +1,10 @@
 // DocumentVaultView.swift
 import SwiftUI
+import SwiftData
 
 struct DocumentVaultView: View {
     let profile: UserProfile
+    @Environment(\.modelContext) private var context
     @State private var selectedType: DocumentType? = nil
     @State private var searchText = ""
 
@@ -51,6 +53,9 @@ struct DocumentVaultView: View {
                         }
                         .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
                     }
+                    .onDelete { indexSet in
+                        deleteDocuments(at: indexSet, from: filteredDocuments)
+                    }
                 }
                 .listStyle(.plain)
                 .searchable(text: $searchText, prompt: L10n.tr("Search documents"))
@@ -68,6 +73,13 @@ struct DocumentVaultView: View {
             }
             .navigationTitle(L10n.tr("Document Vault"))
         }
+    }
+
+    private func deleteDocuments(at offsets: IndexSet, from list: [Document]) {
+        for index in offsets {
+            context.delete(list[index])
+        }
+        try? context.save()
     }
 }
 

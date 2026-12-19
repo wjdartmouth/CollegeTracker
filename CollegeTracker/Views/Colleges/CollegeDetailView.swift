@@ -233,7 +233,7 @@ struct DeadlinesSection: View {
                     Image(systemName: "plus.circle.fill")
                         .foregroundStyle(.blue)
                 }
-                .accessibilityLabel(L10n.tr("Add deadline"))
+                .accessibilityLabel(L10n.tr("Add a deadline"))
             }
             .padding(.horizontal)
 
@@ -356,7 +356,7 @@ struct DocumentsSection: View {
                     Image(systemName: "plus.circle.fill")
                         .foregroundStyle(.blue)
                 }
-                .accessibilityLabel(L10n.tr("Add document"))
+                .accessibilityLabel(L10n.tr("Add a document"))
             }
             .padding(.horizontal)
 
@@ -368,6 +368,14 @@ struct DocumentsSection: View {
                         DocumentRowView(document: doc)
                     }
                     .buttonStyle(.plain)
+                    .contextMenu {
+                        Button(role: .destructive) {
+                            context.delete(doc)
+                            try? context.save()
+                        } label: {
+                            Label(L10n.tr("Delete document"), systemImage: "trash")
+                        }
+                    }
                 }
                 .padding(.horizontal)
             }
@@ -467,7 +475,7 @@ struct AddDeadlineView: View {
         NavigationStack {
             Form {
                 Section {
-                    Picker(L10n.tr("Type"), selection: $type) {
+                    Picker(L10n.tr("Kind"), selection: $type) {
                         ForEach(DeadlineType.suggested(for: college)) { t in
                             Label(t.localizedTitle, systemImage: t.icon).tag(t)
                         }
@@ -531,7 +539,7 @@ struct AddDocumentView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Picker(L10n.tr("Type"), selection: $type) {
+                Picker(L10n.tr("Kind"), selection: $type) {
                     ForEach(DocumentType.suggested(for: college)) { t in
                         Label(t.localizedTitle, systemImage: t.icon).tag(t)
                     }
